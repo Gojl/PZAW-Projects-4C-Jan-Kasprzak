@@ -114,7 +114,14 @@ function Form({onSubmit}: FormProps) {
                 {errors.description && <p className="text-danger">{errors.description}</p>}
 
                 <label htmlFor="isPublicCheck">Czy Postać jest Publiczna:</label>
-                <input type="checkbox" name="public" checked={x} onChange={() => setX(!x)}></input>
+                <input type="checkbox" name="public" checked={x} onChange={() => {
+                    setX(!x);
+                    setFormData(prev => ({
+            ...prev,
+            public: !x
+        }))
+                }
+            }></input>
 
                 <input type="submit"/>
 
