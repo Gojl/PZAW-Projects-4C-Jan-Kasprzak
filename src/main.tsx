@@ -12,6 +12,7 @@ import type { AlbumProps } from './album.tsx'
 import Movies from './movies.tsx'
 import Books from './books.tsx'
 import Albums from './albums.tsx'
+import ToDo from './todo.tsx'
 
 /** tablica filmów pobierająca FilmProps z pliku film.tsx */
 const movies: FilmProps[] = [
@@ -62,8 +63,10 @@ export const albums: AlbumProps[] = [
       { title: "Strona B", length: "2:27" },
     ]
   },
-  {title: "Lucky best hits", genere: "trap", cover: "https://avatars.worldcubeassociation.org/uploads/user/avatar/2022KASP03/1718530163.jpg", artistName: 'Lucky', releseYear: 2027, songs: [
-      ]}
+  {
+    title: "Lucky best hits", genere: "trap", cover: "https://avatars.worldcubeassociation.org/uploads/user/avatar/2022KASP03/1718530163.jpg", artistName: 'Lucky', releseYear: 2027, songs: [
+    ]
+  }
 ]
 
 
@@ -82,53 +85,61 @@ const albumMax = [...albums].reduce((a, b) => a.songs.length > b.songs.length ? 
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-<div className="container">
-    <Movies />  
-    <Books />
-    <Albums />
+    <div className="container">
+      <Movies />
+      <Books />
+      <Albums />
 
-    <App name="Filmy wydane po 2010 roku">
-      <div className='films row'>
-        {filtredMovies.map((movie) => (
-          <div className="col-12 col-md-6 col-lg-3" key={movie.name}>
-            <Film
-              name={movie.name}
-              year={movie.year}
-              url={movie.url}
-              rating={movie.rating}
-          recomended={movie.rating >= 8.0 ? true : false}
-        />
-        </div>))}
-      </div>
-    </App>
+      <App name="Filmy wydane po 2010 roku">
+        <div className='films row'>
+          {filtredMovies.map((movie) => (
+            <div className="col-12 col-md-6 col-lg-3" key={movie.name}>
+              <Film
+                name={movie.name}
+                year={movie.year}
+                url={movie.url}
+                rating={movie.rating}
+                recomended={movie.rating >= 8.0 ? true : false}
+              />
+            </div>))}
+        </div>
+      </App>
 
-    <App name="Posortowane Książki po roku wydania">
-      <div className='books row'>
-        {sortedBooks.map((book) => (
-          <div className="col-12 col-md-6 col-lg-3" key={book.title}>
-            <Book
-              title={book.title}
-              cover={book.cover}
-              releseYear={book.releseYear}
-              pageNumber={book.pageNumber}
-          classic={book.releseYear < 2000 ? true : false}
-        />
-        </div>))}
-      </div> 
-    </App>
+      <App name="Posortowane Książki po roku wydania">
+        <div className='books row'>
+          {sortedBooks.map((book) => (
+            <div className="col-12 col-md-6 col-lg-3" key={book.title}>
+              <Book
+                title={book.title}
+                cover={book.cover}
+                releseYear={book.releseYear}
+                pageNumber={book.pageNumber}
+                classic={book.releseYear < 2000 ? true : false}
+              />
+            </div>))}
+        </div>
+      </App>
 
-    <App name="Album zawierający najwięcej utworów">
-      <div className='albums'>
+      <App name="Album zawierający najwięcej utworów">
+        <div className='albums'>
           <Album
             title={albumMax.title}
             genere={albumMax.genere}
             cover={albumMax.cover}
             artistName={albumMax.artistName}
             releseYear={albumMax.releseYear}
-          songs={albumMax.songs}
-        />
-      </div>
-    </App>
+            songs={albumMax.songs}
+          />
+        </div>
+      </App>
+      <App name="Lista zadań do wykonania">
+        <div className='todo'>
+          <ToDo />
+        </div>
+      </App>
     </div>
+
+
+
   </StrictMode>
 )
